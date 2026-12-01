@@ -1,0 +1,68 @@
+---
+import '../../styles/showcase.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="How Izha Mahendra designed and built Talun Coast, an independent boutique hospitality website concept with a working stay-enquiry demo." />
+    <meta name="theme-color" content="#0a0a0d" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>Talun Coast case study | Izha Mahendra</title>
+  </head>
+  <body class="case-page">
+    <div class="case-shell">
+      <header class="case-nav">
+        <a href="/#work">Back to selected work</a>
+        <a href="/demos/talun-coast/">Try the live demo</a>
+      </header>
+      <main>
+        <header class="case-intro">
+          <p class="case-label">Independent concept · Fictional brand</p>
+          <h1>Talun Coast</h1>
+          <p>A boutique retreat website that helps guests find a room and plan a stay from their phone.</p>
+          <dl>
+            <div><dt>Role</dt><dd>Brand concept, UI design, front-end development</dd></div>
+            <div><dt>Built with</dt><dd>Astro, TypeScript, CSS</dd></div>
+          </dl>
+        </header>
+
+        <div class="case-visuals">
+          <figure>
+            <img src="/images/talun-coast/desktop.webp" width="1200" height="760" alt="Desktop homepage with a split layout and a wide photograph of the coast" fetchpriority="high" />
+            <figcaption>Desktop homepage</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/talun-coast/mobile.webp" width="390" height="844" alt="Mobile homepage with the resort introduction stacked above coastal photography" loading="lazy" />
+            <figcaption>Mobile homepage</figcaption>
+          </figure>
+        </div>
+
+        <section class="case-detail">
+          <h2>The brief</h2>
+          <p>Give a small fictional resort the character of an editorial travel site and make its accommodation easy to compare. The core journey leads from the homepage to a room choice and a stay enquiry.</p>
+        </section>
+        <section class="case-detail">
+          <h2>Design decisions</h2>
+          <ul>
+            <li><strong>Compare the details that matter.</strong> Both room cards surface guest capacity, floor area, and a defining feature in the same order. On phones, the cards stack and keep each image with its details.</li>
+            <li><strong>Carry the room choice forward.</strong> Choosing a room preselects it in the enquiry form. Date and capacity checks catch invalid combinations before the preview summarizes the stay.</li>
+          </ul>
+        </section>
+        <section class="case-detail">
+          <h2>What the demo shows</h2>
+          <p>The pages are pre-rendered for GitHub Pages, with a small TypeScript script for the enquiry flow. The fictional resort imagery is AI-generated and compressed to WebP. The preview runs in the browser and sends no enquiry or booking data.</p>
+        </section>
+        <section class="case-detail">
+          <h2>What I tested</h2>
+          <p>I checked the desktop and mobile layouts, room preselection, same-day check-out, guest limits, and the confirmation for a valid stay.</p>
+        </section>
+        <a class="showcase-primary case-cta" href="/demos/talun-coast/#stays">Compare the stays</a>
+      </main>
+      <footer class="case-footer">Izha Mahendra · Independent portfolio project</footer>
+    </div>
+  </body>
+</html>

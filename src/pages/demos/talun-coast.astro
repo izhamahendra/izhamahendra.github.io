@@ -1,0 +1,192 @@
+---
+import '../../styles/talun-coast.css';
+
+const rooms = [
+  {
+    id: 'garden-suite',
+    name: 'Garden Suite',
+    image: '/images/talun-coast/garden-suite.webp',
+    alt: 'A rattan-framed bed beside an open doorway to a tropical garden',
+    area: 52,
+    capacity: 2,
+    feature: 'Garden terrace',
+    description: 'Wake to filtered light and step straight from your room into a private garden.'
+  },
+  {
+    id: 'headland-villa',
+    name: 'Headland Villa',
+    image: '/images/talun-coast/headland-villa.webp',
+    alt: 'A teak villa and private plunge pool looking out over the Lombok coast',
+    area: 112,
+    capacity: 4,
+    feature: 'Private pool',
+    description: 'Two bedrooms, a shaded deck, and a plunge pool looking out across the bay.'
+  }
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore Talun Coast, a fictional boutique retreat on Lombok created as an independent portfolio concept by Izha Mahendra." />
+    <meta name="theme-color" content="#f5f2e9" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Gloock&display=swap" rel="stylesheet" />
+    <title>Talun Coast | A fictional Lombok retreat</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="demo-bar">
+      <span>Fictional resort demo</span>
+      <a href="/work/talun-coast/">Project case study</a>
+    </div>
+    <header class="site-header">
+      <a class="wordmark" href="#main">Talun Coast</a>
+      <nav aria-label="Resort navigation">
+        <a href="#stays">The stays</a>
+        <a class="nav-enquire" href="#enquiry">Plan a stay</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="resort-hero" aria-labelledby="resort-title">
+        <div class="resort-hero-copy">
+          <p class="kicker">South Lombok, Indonesia</p>
+          <h1 id="resort-title">A slower side<br />of Lombok.</h1>
+          <p>A small coastal retreat with garden suites, headland villas, and mornings shaped by the tide.</p>
+          <a class="resort-button" href="#stays">Explore the stays</a>
+        </div>
+        <figure class="resort-hero-visual">
+          <picture>
+            <source media="(max-width: 700px)" srcset="/images/talun-coast/coast-small.webp" />
+            <img src="/images/talun-coast/coast.webp" width="1536" height="1024" alt="View past a stone infinity pool toward a green headland on the Lombok coast" fetchpriority="high" />
+          </picture>
+        </figure>
+      </section>
+
+      <section id="stays" class="resort-section">
+        <div class="resort-section-intro">
+          <div>
+            <p class="kicker">Suites &amp; villas</p>
+            <h2>Where you’ll stay.</h2>
+          </div>
+          <p>Choose a garden retreat for two or make room for four on the headland.</p>
+        </div>
+        <div class="room-grid">
+          {rooms.map((room) => (
+            <article class="room-card">
+              <img src={room.image} width="960" height="640" alt={room.alt} loading="lazy" />
+              <div class="room-copy">
+                <h3>{room.name}</h3>
+                <p class="room-facts">{room.area} m² · Up to {room.capacity} guests · {room.feature}</p>
+                <p>{room.description}</p>
+                <a href="#enquiry" data-room={room.id} aria-label={`Enquire about the ${room.name}`}>Choose this stay</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="enquiry" class="enquiry" aria-labelledby="enquiry-title">
+        <div>
+          <p class="kicker">Stay enquiry</p>
+          <h2 id="enquiry-title">Plan your stay.</h2>
+          <p>Pick your dates and room to preview an enquiry.</p>
+          <p id="enquiry-note">This is a demo. Nothing is sent or booked.</p>
+        </div>
+        <form id="stay-form" aria-describedby="enquiry-note">
+          <div class="form-fields">
+            <label>Check-in <input id="arrival" type="date" required /></label>
+            <label>Check-out <input id="departure" type="date" required /></label>
+            <label>Stay
+              <select id="room" required>
+                <option value="">Choose a room</option>
+                {rooms.map((room) => <option value={room.id} data-capacity={room.capacity}>{room.name}</option>)}
+              </select>
+            </label>
+            <label>Guests
+              <select id="guests">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+              </select>
+            </label>
+          </div>
+          <button class="resort-button" type="submit" disabled>Preview enquiry</button>
+          <noscript><p>Enable JavaScript to preview an enquiry.</p></noscript>
+          <div class="enquiry-result" id="enquiry-result" tabindex="-1" hidden>
+            <h3>Enquiry preview</h3>
+            <p id="enquiry-summary"></p>
+            <p>No request was sent.</p>
+          </div>
+        </form>
+      </section>
+    </main>
+    <footer class="resort-footer">
+      <span class="wordmark">Talun Coast</span>
+      <p>Independent concept by Izha Mahendra</p>
+      <a href="/#work">Back to portfolio</a>
+    </footer>
+    <script>
+      const form = document.querySelector<HTMLFormElement>('#stay-form')!;
+      const arrival = document.querySelector<HTMLInputElement>('#arrival')!;
+      const departure = document.querySelector<HTMLInputElement>('#departure')!;
+      const room = document.querySelector<HTMLSelectElement>('#room')!;
+      const guests = document.querySelector<HTMLSelectElement>('#guests')!;
+      const result = document.querySelector<HTMLElement>('#enquiry-result')!;
+      const summary = document.querySelector<HTMLElement>('#enquiry-summary')!;
+      const preview = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+      const day = 86_400_000;
+      const formatter = new Intl.DateTimeFormat('en', {
+        dateStyle: 'medium',
+        timeZone: 'UTC'
+      });
+
+      function localDate(date: Date) {
+        const offset = date.getTimezoneOffset() * 60_000;
+        return new Date(date.getTime() - offset).toISOString().slice(0, 10);
+      }
+
+      function updateForm() {
+        arrival.min = localDate(new Date());
+        const checkIn = arrival.valueAsNumber || Date.parse(arrival.min);
+        departure.min = new Date(checkIn + day).toISOString().slice(0, 10);
+        const selected = room.selectedOptions[0];
+        const capacity = Number(selected?.dataset.capacity);
+        guests.setCustomValidity(
+          capacity && Number(guests.value) > capacity
+            ? `${selected.text} fits up to ${capacity} guests. Choose fewer guests or another stay.`
+            : ''
+        );
+        result.hidden = true;
+      }
+
+      form.addEventListener('input', updateForm);
+      form.addEventListener('change', updateForm);
+      document.querySelectorAll<HTMLAnchorElement>('[data-room]').forEach((link) => {
+        link.addEventListener('click', () => {
+          room.value = link.dataset.room ?? '';
+          updateForm();
+        });
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        updateForm();
+        if (!form.reportValidity()) return;
+
+        const nights = (departure.valueAsNumber - arrival.valueAsNumber) / day;
+        const dates = formatter.formatRange(arrival.valueAsNumber, departure.valueAsNumber);
+        summary.textContent = `${room.selectedOptions[0].text} · ${guests.selectedOptions[0].text} · ${nights} ${nights === 1 ? 'night' : 'nights'} · ${dates}`;
+        result.hidden = false;
+        result.focus();
+      });
+
+      updateForm();
+      preview.disabled = false;
+    </script>
+  </body>
+</html>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/showcase.css';
 import {
   siWordpress, siWebflow, siShopify, siSquarespace, siJavascript,
   siPhp, siFigma, siGoogleanalytics, siMailchimp, siGit
@@ -52,6 +53,7 @@ const experience = [
       <nav aria-label="Main navigation">
         <a class="brand" href="#top" aria-label="Izha Mahendra, home"><span class="brand-mark">I</span><span>izha.</span></a>
         <div class="nav-links">
+          <a href="#work">Work</a>
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="#stack">Stack</a>
@@ -101,13 +103,22 @@ const experience = [
         </div>
       </section>
 
-      <section class="work-placeholder section-shell" aria-labelledby="work-heading">
+      <section id="work" class="selected-work section-shell" aria-labelledby="work-heading">
         <p class="section-label">03 / Selected work</p>
-        <div class="placeholder-card">
-          <div class="placeholder-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="placeholder-content"><p class="mono">CASE STUDIES / IN PROGRESS</p><h2 id="work-heading">The next chapter is<br /><em>being documented.</em></h2><p>Project case studies will be added here—showing the challenge, the craft, and the result behind each launch.</p></div>
-          <div class="placeholder-number" aria-hidden="true">∞</div>
-        </div>
+        <article class="showcase-card">
+          <a class="showcase-image" href="/work/talun-coast/" aria-label="Read the Talun Coast case study">
+            <img src="/images/talun-coast/desktop.webp" width="1200" height="760" alt="" loading="lazy" />
+          </a>
+          <div class="showcase-copy">
+            <p class="mono">Independent concept · Fictional brand</p>
+            <h2 id="work-heading">Talun Coast</h2>
+            <p>A boutique resort website that takes guests from comparing rooms to previewing a stay enquiry.</p>
+            <div class="showcase-actions">
+              <a class="showcase-primary" href="/work/talun-coast/">Read case study</a>
+              <a class="showcase-link" href="/demos/talun-coast/">Try the live demo</a>
+            </div>
+          </div>
+        </article>
       </section>
 
       <section id="stack" class="stack section-shell">
